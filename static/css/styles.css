@@ -1,0 +1,406 @@
+
+/* =====================================
+   MINI CREMERÍA CHÍO
+   Diseño visual - Práctica 8
+===================================== */
+
+:root {
+    --color-primary: #174D35;
+    --color-primary-dark: #103A28;
+    --color-secondary: #D9A441;
+    --color-bg: #F7F5EF;
+    --color-surface: #FFFFFF;
+    --color-text: #26332B;
+    --color-muted: #6B756E;
+    --color-success: #198754;
+    --color-error: #DC3545;
+    --color-warning: #F0AD4E;
+    --radius: 12px;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+h1, h2, h3, h4 {
+    color: var(--color-primary-dark);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+}
+
+p {
+    margin-top: 0;
+}
+
+/* ENCABEZADO Y NAVEGACIÓN */
+
+.site-header,
+header {
+    background: var(--color-primary-dark);
+    color: white;
+    padding: 16px 28px;
+    box-shadow: var(--shadow);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 9px 12px;
+    border-radius: 7px;
+    transition: background 0.2s ease;
+}
+
+nav a:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+.logo {
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+/* CONTENEDOR */
+
+.container {
+    width: min(1100px, 92%);
+    margin: 30px auto;
+}
+
+/* TARJETAS Y SECCIONES */
+
+.card,
+.dashboard-card,
+.panel,
+form {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card h2,
+.card h3 {
+    margin-top: 0;
+}
+
+/* BOTONES */
+
+button,
+.btn,
+input[type="submit"] {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.btn-primary,
+button,
+input[type="submit"] {
+    background: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover,
+button:hover,
+input[type="submit"]:hover {
+    background: var(--color-primary-dark);
+}
+
+.btn-danger {
+    background: var(--color-error);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #B02A37;
+}
+
+.btn-secondary {
+    background: var(--color-secondary);
+    color: #26332B;
+}
+
+/* TABLAS */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+th {
+    background: var(--color-primary);
+    color: white;
+    text-align: left;
+    padding: 13px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #E5E9E5;
+}
+
+tr:hover td {
+    background: #F4F8F4;
+}
+
+/* FORMULARIOS */
+
+form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: var(--color-primary-dark);
+}
+
+input:not([type="checkbox"]):not([type="submit"]),
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    margin: 5px 0 16px;
+    border: 1px solid #CDD5CE;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--color-secondary);
+    border-color: var(--color-primary);
+}
+
+.helptext {
+    display: block;
+    color: var(--color-muted);
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 12px;
+}
+
+.errorlist {
+    color: var(--color-error);
+    font-size: 14px;
+}
+
+/* MENSAJES */
+
+.messages {
+    list-style: none;
+    padding: 0;
+}
+
+.message {
+    padding: 13px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+}
+
+.success {
+    background: #D1E7DD;
+    color: #0F5132;
+}
+
+.error {
+    background: #F8D7DA;
+    color: #842029;
+}
+
+.warning {
+    background: #FFF3CD;
+    color: #664D03;
+}
+
+/* LOGIN */
+
+.login-container {
+    max-width: 430px;
+    margin: 55px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.login-container h1,
+.login-container h2 {
+    text-align: center;
+}
+
+/* PIE DE PÁGINA */
+
+.site-footer,
+footer {
+    text-align: center;
+    padding: 22px;
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+/* ACCESIBILIDAD */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav a {
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    .card,
+    .dashboard-card,
+    .panel {
+        padding: 16px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .login-container {
+        width: 94%;
+        margin: 25px auto;
+        padding: 20px;
+    }
+
+    button,
+    .btn,
+    input[type="submit"] {
+        max-width: 100%;
+    }
+}
+
+/* NAVEGACIÓN MINI CREMERÍA CHÍO */
+
+.site-header {
+    background: var(--color-primary-dark);
+    padding: 16px 25px;
+}
+
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.user-name {
+    color: var(--color-secondary);
+    font-weight: bold;
+    padding: 8px;
+}
+
+.logout-form {
+    display: inline-flex;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.logout-form button {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .site-nav {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .nav-links a,
+    .nav-links .logout-form {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+}
