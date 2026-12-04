@@ -1,13 +1,42 @@
-{% extends 'base.html' %}
-{% block title %}Eliminar Producto{% endblock %}
+ {% extends 'base.html' %}
+
+{% block title %}Eliminar Producto | Mini Cremería Chío{% endblock %}
+
 {% block content %}
-<div class="card">
-    <h2>¿Eliminar producto?</h2>
-    <p>¿Estás seguro de eliminar "<strong>{{ producto.nombre }}</strong>"?</p>
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
-        <a href="{% url 'lista_productos' %}" class="btn btn-secondary">Cancelar</a>
-    </form>
+
+<div class="delete-page">
+    <div class="delete-card">
+
+        <div class="delete-icon">!</div>
+
+        <h1>Confirmar eliminación</h1>
+
+        <p>
+            ¿Estás seguro de que deseas eliminar el producto
+            <strong>{{ producto.nombre }}</strong>?
+        </p>
+
+        <p class="delete-warning">
+            Esta acción eliminará el producto del inventario.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <button type="submit" class="btn btn-danger">
+                    Sí, eliminar producto
+                </button>
+
+                <a href="{% url 'lista_productos' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </div>
+        </form>
+
+    </div>
 </div>
+
 {% endblock %}

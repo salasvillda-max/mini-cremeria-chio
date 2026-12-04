@@ -1,31 +1,72 @@
 {% extends 'base.html' %}
-{% block title %}Productos{% endblock %}
+
+{% block title %}Productos | Mini Cremería Chío{% endblock %}
+
 {% block content %}
-<div class="card">
-    <h2>Lista de Productos</h2>
-    <a href="{% url 'crear_producto' %}" class="btn btn-success">+ Nuevo Producto</a>
-    <table>
-        <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock</th><th>Categoría</th><th>Activo</th><th>Acciones</th></tr>
-        </thead>
-        <tbody>
-            {% for producto in productos %}
-            <tr>
-                <td>{{ producto.id }}</td>
-                <td>{{ producto.nombre }}</td>
-                <td>${{ producto.precio }}</td>
-                <td>{{ producto.stock }}</td>
-                <td>{{ producto.categoria.nombre }}</td>
-                <td>{% if producto.activo %}✅{% else %}❌{% endif %}</td>
-                <td>
-                    <a href="{% url 'editar_producto' producto.pk %}" class="btn btn-warning">Editar</a>
-                    <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-danger">Eliminar</a>
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="7">No hay productos registrados.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<div class="page-header">
+    <div>
+        <h1>Gestión de Productos</h1>
+        <p>Administra y consulta los productos de tu negocio.</p>
+    </div>
+
+    <a href="{% url 'crear_producto' %}" class="btn btn-primary">
+        + Nuevo producto
+    </a>
+</div>
+
+<div class="card product-card">
+    <h2>Inventario de productos</h2>
+
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Categoría</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for producto in productos %}
+                <tr>
+                    <td>{{ producto.id }}</td>
+                    <td><strong>{{ producto.nombre }}</strong></td>
+                    <td>${{ producto.precio }}</td>
+                    <td>{{ producto.stock }}</td>
+                    <td>{{ producto.categoria.nombre }}</td>
+
+                    <td>
+                        {% if producto.activo %}
+                            <span class="status-active">Activo</span>
+                        {% else %}
+                            <span class="status-inactive">Inactivo</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="action-buttons">
+                        <a href="{% url 'editar_producto' producto.pk %}"
+                           class="btn btn-warning">Editar</a>
+
+                        <a href="{% url 'eliminar_producto' producto.pk %}"
+                           class="btn btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="empty-state">
+                        No hay productos registrados todavía.
+                        Agrega tu primer producto para comenzar.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

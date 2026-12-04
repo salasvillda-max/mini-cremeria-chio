@@ -1,15 +1,32 @@
 {% extends 'base.html' %}
-{% block title %}Iniciar Sesión{% endblock %}
+
+{% block title %}Iniciar Sesión | Mini Cremería Chío{% endblock %}
+
 {% block content %}
-<div class="card" style="max-width: 400px; margin: 0 auto;">
-    <h2>Iniciar Sesión</h2>
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit" class="btn btn-primary">Entrar</button>
-    </form>
-    {% if form.errors %}
-        <p style="color: #dc2626; margin-top: 10px;">Usuario o contraseña incorrectos.</p>
-    {% endif %}
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h1>Bienvenido</h1>
+            <p>Ingresa a tu cuenta de Mini Cremería Chío</p>
+        </div>
+
+        {% if form.errors %}
+            <div class="message error">
+                Usuario o contraseña incorrectos. Verifica tus datos e intenta nuevamente.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="btn btn-primary login-button">
+                Iniciar sesión
+            </button>
+        </form>
+    </div>
 </div>
 {% endblock %}
